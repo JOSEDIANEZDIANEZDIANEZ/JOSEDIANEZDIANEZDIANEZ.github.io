@@ -1,0 +1,270 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bichos casilleros</title>
+<meta name="claude:search" content="Juego en español para memorizar números construyendo criaturas. Cada cifra elige una parte (color, cuerpo, ojos, boca, cabeza, brazos, piernas, rabo) según los casilleros 0-9 del Sistema Mayor. Permite crear criaturas, adivinar su número y consultar la guía.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: pestañas; escenario de la criatura + receta de partes al lado; en móvil apilado */
+:root{--bg:#eef6ee;--card:#fff;--fg:#1d2b33;--mut:#5b6d74;--line:#cfe0d4;--accent:#3d3a9e;--on:#fff;--stage:#dcefd9;--ground:#b9dcae;--ok:#1d7a3e;--bad:#b3261e;
+--d:"Baloo 2",ui-rounded,system-ui,sans-serif;--t:"Nunito",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a22;--card:#1b2631;--fg:#e8f0f2;--mut:#9db0b8;--line:#33454f;--accent:#a9a6ff;--on:#14142e;--stage:#24343f;--ground:#31493f;--ok:#6fd892;--bad:#ff8f85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a22;--card:#1b2631;--fg:#e8f0f2;--mut:#9db0b8;--line:#33454f;--accent:#a9a6ff;--on:#14142e;--stage:#24343f;--ground:#31493f;--ok:#6fd892;--bad:#ff8f85;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:500 15px/1.5 var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.3rem}
+p{margin:.3em 0}.mut{color:var(--mut)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.p,button[aria-selected="true"],button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+nav{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input.num{flex:1;min-width:0;font:800 1.8rem var(--d);letter-spacing:.18em;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;margin-top:14px;align-items:start}
+.stage{background:linear-gradient(var(--stage) 78%,var(--ground) 78%);border-radius:14px}
+.stage svg{display:block;width:100%;height:auto;max-height:440px}
+.name{font:800 1.7rem var(--d);text-align:center;margin-top:6px}
+ul.rec{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.rec li{display:grid;grid-template-columns:34px 78px 1fr;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}
+.rec li.off{opacity:.45}
+.dg{font:800 1.1rem var(--d);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#14202a}
+.team{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:6px}
+.team button{flex:0 0 110px;padding:6px}.team svg{width:100%;display:block}
+.pick{display:grid;gap:8px;margin-top:8px}
+.pick>div{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.keys button{padding:5px 0;border-radius:8px;min-width:0}
+.keys button.good{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.keys button.wrong{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px;text-align:center;border-bottom:1px solid var(--line);font-size:13px}
+td svg{width:72px;height:72px;display:block;margin:auto}
+</style>
+<div class="wrap">
+<h1>Bichos casilleros</h1>
+<p class="mut">Cada cifra añade una parte a tu criatura. Las formas salen de tus casilleros: aro, té, uña, humo, oca, ola, oso, ufo, hacha y pie.</p>
+<nav role="tablist"><button data-tab="crear" aria-selected="true">Crear</button><button data-tab="adivinar" aria-selected="false">Adivinar</button><button data-tab="guia" aria-selected="false">Guía de partes</button></nav>
+
+<section id="crear">
+ <div class="row"><input class="num" id="num" inputmode="numeric" autocomplete="off" aria-label="Número" value="46251873"><button id="rnd" class="p">Al azar</button><button id="clr">Borrar</button></div>
+ <p class="mut">Cada 8 cifras forman una criatura. Con menos cifras, está a medio construir.</p>
+ <div class="team" id="team"></div>
+ <div class="two">
+  <div class="card"><div class="stage" id="stage"></div><div class="name" id="name"></div></div>
+  <div class="card"><h2>Receta</h2><ul class="rec" id="rec"></ul></div>
+ </div>
+</section>
+
+<section id="adivinar" hidden>
+ <div class="row"><span>Cifras:</span><span class="row" id="levels"></span><span class="mut" id="score"></span></div>
+ <div class="two">
+  <div class="card"><div class="stage" id="qstage"></div><div class="name" id="qname"></div></div>
+  <div class="card"><h2>¿Qué número es?</h2><p class="mut">Elige la cifra de cada parte.</p><div class="pick" id="pick"></div>
+   <p id="msg" role="status" style="font-weight:800"></p>
+   <div class="row"><button class="p" id="check">Comprobar</button><button id="next">Otra criatura</button></div></div>
+ </div>
+</section>
+
+<section id="guia" hidden>
+ <div class="card"><h2>Guía de partes</h2><p class="mut">El orden de las cifras es siempre el de las columnas, de izquierda a derecha. El nombre usa las consonantes del código fonético, así que también esconde el número.</p><div class="tablewrap" id="table"></div></div>
+</section>
+</div>
+<script>
+const OBJ=["aro","té","uña","humo","oca","ola","oso","ufo","hacha","pie"];
+const COL=["#8fd3f4","#ffab5e","#ff9fc4","#b99af0","#5f86e8","#9ed65a","#ffd447","#f26a6a","#4fcfbf","#b98a63"];
+const CNAME=["celeste","naranja","rosa","morado","azul","verde","amarillo","rojo","turquesa","marrón"];
+const PARTS=["Color","Cuerpo","Ojos","Boca","Cabeza","Brazos","Piernas","Rabo"];
+const DESC=[CNAME,
+["rosquilla","taza","uña","nube de humo","huevo de oca","gota con ola","oso rechoncho","platillo","filo de hacha","pie"],
+["gafas de aro","adormilados de té","de uña rasgada","espirales de humo","saltones de oca","cerrados en ola","botones de oso","un ojo de ufo","fieros de hacha","huellas"],
+["redonda como aro","con bolsita de té","colmillos de uña","pipa humeante","pico de oca","ondulada","hocico de oso","rejilla de ufo","dientes de hacha","lengua de pie"],
+["halo de aro","taza de té","tres uñas-cuerno","columna de humo","cresta de oca","tupé de ola","orejas de oso","antena ufo","hacha clavada","pie en la coronilla"],
+["cadenas de aros","tazas en las manos","garras","volutas de humo","alas de oca","tentáculos de ola","zarpas de oso","brazos robot ufo","manos hacha","manos pie"],
+["ruedas de aro","tacitas","patas de garra","fantasma de humo","patas palmeadas","sobre una ola","patitas de oso","rayo de ufo","cuchillas de hacha","pies gigantes"],
+["rizo de aro","bolsita de té","aguijón de uña","bocanadas de humo","plumas de oca","ola","pompón de oso","mini ufo","hacha","pie"]];
+const INK="#1d2b33";
+const S=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+const c=(x,y,r,f,e="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S} ${e}/>`;
+const el=(x,y,a,b,f,e="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${S} ${e}/>`;
+const p=(d,f="none",e="")=>`<path d="${d}" fill="${f}" ${S} ${e}/>`;
+const line=(d,col,w)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const g=(x,y,inner,r=0,s=1,m=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s*m} ${s})">${inner}</g>`;
+/* motivos */
+const foot=(f)=>p("M-16 14C-24-4-12-12 4-10C22-8 24 4 16 12C6 22-10 26-16 14Z",f)+[[-10,-19,7],[3,-21,6],[14,-18,5],[23,-11,4]].map(a=>c(...a,f)).join("");
+const axe=(f)=>line("M0 22L0-18","#b98a63",8)+p("M-2-16L10-19L26-32Q42-10 26 14L10 1L-2-2Z",f==="m"?"#cfd8dc":f);
+const cup=(f)=>p("M14-6C30-8 30 14 12 12")+p("M-18-12H18C18 10 10 18 0 18S-18 10-18-12Z",f)+p("M-6-19q-6-7 0-14M7-19q-6-7 0-14");
+const saucer=(f)=>p("M-13-4C-13-22 13-22 13-4Z","#cdeffc")+el(0,0,28,9,f)+[-14,0,14].map(x=>c(x,1,2.5,"#fff6a8")).join("");
+const bag=(f)=>p("M0-20L0-6")+p("M-13-6L0-12L13-6V18H-13Z",f)+p("M-5-24H5V-18H-5Z","#ffd447");
+const puff=(x,y,r)=>c(x,y,r,"#d9dee3");
+/* cuerpos: path, anclajes: top, mitad ancho brazos, base */
+const BODY=[
+ {d:"M200 112C272 112 302 165 302 222S262 320 200 320S98 280 98 222S128 112 200 112Z",t:112,w:100,b:320,x:(f)=>c(200,278,20,"#ffd447")+c(200,278,9,f)},
+ {d:"M108 122H292C292 250 270 318 200 318S108 250 108 122Z",t:122,w:88,b:318,x:()=>p("M108 140H292")},
+ {d:"M128 318V190C128 135 158 105 200 105S272 135 272 190V318C250 330 150 330 128 318Z",t:105,w:74,b:322,x:()=>p("M148 298Q200 275 252 298","none",'opacity=".5"')},
+ {d:"M140 310C95 318 78 265 110 242C78 208 108 162 145 170C142 105 250 92 260 158C305 140 335 210 292 235C330 270 295 325 252 308C230 335 165 335 140 310Z",t:118,w:96,b:322,x:()=>""},
+ {d:"M200 102C250 102 298 190 298 246C298 298 255 322 200 322S102 298 102 246C102 190 150 102 200 102Z",t:102,w:92,b:322,x:()=>""},
+ {d:"M200 320C135 320 100 282 100 238C100 180 160 150 200 100C205 135 232 128 248 112C245 155 300 180 300 238C300 282 265 320 200 320Z",t:120,w:96,b:320,x:()=>p("M125 285q25-18 50 0t50 0t50 0","none",'opacity=".5"')},
+ {d:"M200 108C245 108 268 140 262 182C292 205 305 235 300 262C290 340 110 340 100 262C95 235 108 205 138 182C132 140 155 108 200 108Z",t:110,w:94,b:322,x:()=>el(200,277,42,30,"#fff4dc")},
+ {d:"M85 235C85 205 120 205 135 195C140 90 260 90 265 195C280 205 315 205 315 235C315 270 270 300 200 300S85 270 85 235Z",t:117,w:110,b:298,x:()=>[115,155,245,285].map(x=>c(x,255,7,"#fff6a8")).join("")},
+ {d:"M148 110H252C255 160 310 185 320 275C270 335 130 335 80 275C90 185 145 160 148 110Z",t:110,w:94,b:318,x:()=>p("M92 270C150 312 250 312 308 270","none",'opacity=".5"')},
+ {d:"M145 122C190 95 270 105 278 160C285 205 252 220 268 262C285 305 240 325 200 322C130 325 112 285 118 225C122 185 112 145 145 122Z",t:108,w:80,b:322,x:()=>""}
+];
+/* ojos centrados en (±30,0) */
+const both=(fn)=>fn(-30,-1)+fn(30,1);
+const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
+const EYES=[
+ ()=>both(x=>c(x,0,24,"#ffd447")+c(x,0,16,"#fff")+dot(x,2,7))+p("M-6 0H6"),
+ ()=>both(x=>c(x,0,18,"#fff")+dot(x,7,7)+p(`M${x-18} 0a18 18 0 0 1 36 0Z`,"#c98b4e")),
+ ()=>both((x,m)=>p(`M${x-20} ${m*5}Q${x} -22 ${x+20} ${-m*5}Q${x} 20 ${x-20} ${m*5}Z`,"#fff6a8")+el(x,0,3,10,INK)),
+ ()=>both(x=>c(x,0,20,"#fff")+p(`M${x} 0q5-5 8 1t-6 10q-14 2-13-11t15-14q14 1 15 14`)),
+ ()=>both((x,m)=>c(x+m*4,-6,23,"#fff")+dot(x+m*4,-6,5)),
+ ()=>both(x=>p(`M${x-18} 0q9-12 18 0t18 0`)),
+ ()=>both(x=>dot(x,0,11)+`<circle cx="${x+4}" cy="-4" r="4" fill="#fff"/>`),
+ ()=>el(0,0,40,28,"#fff")+c(0,0,16,"#7ee081")+dot(0,0,8),
+ ()=>both((x,m)=>c(x,4,15,"#fff")+dot(x,7,6)+p(`M${x+m*22}-24L${x-m*18}-6`,"none",'stroke-width="9"')),
+ ()=>both((x,m)=>g(x,3,foot(INK),m*12,.62))
+];
+const MOUTH=[
+ ()=>c(0,8,17,"#ffd447")+c(0,8,8,"#5a1f2e"),
+ ()=>p("M-24 2Q0 20 24 2")+g(20,34,bag("#d9a066"),8,.75),
+ ()=>p("M-30 0H30Q22 30 0 30T-30 0Z","#5a1f2e")+p("M-22 0L-15 20L-8 0ZM8 0L15 20L22 0Z","#fff"),
+ ()=>p("M-20 4Q-5 12 8 8")+line("M6 9L34 22","#8a5a3b",6)+p("M30 14H48V26Q39 36 30 26Z","#8a5a3b")+puff(44,0,7)+puff(56,-13,9),
+ ()=>p("M-30 0Q0-22 30 0Q10 6 0 26Q-10 6-30 0Z","#ff9d2e")+p("M-30 0Q0 8 30 0"),
+ ()=>p("M-36 8q9-14 18 0t18 0t18 0t18 0"),
+ ()=>el(0,8,32,23,"#fff4dc")+el(0,-2,11,7,INK)+p("M0 4V14M-12 18Q-6 24 0 14Q6 24 12 18"),
+ ()=>p("M-28-2H28Q28 22 0 22T-28-2Z","#cfd8dc")+p("M-12 0V20M4 0V21M18 0V16M-24 9H24"),
+ ()=>p("M-34 0H34Q28 30 0 30T-34 0Z","#5a1f2e")+p("M-18 0H-2V18L-22 14ZM2 0H18L22 14L2 18Z","#cfd8dc"),
+ ()=>p("M-30 0H30Q22 24 0 24T-30 0Z","#5a1f2e")+g(0,32,foot("#ff7b93"),180,.75)
+];
+/* cabeza: origen en la coronilla */
+const HEAD=[
+ ()=>el(0,-30,44,13,"none",'stroke-width="17"')+`<ellipse cx="0" cy="-30" rx="44" ry="13" fill="none" stroke="#ffd447" stroke-width="9"/>`,
+ ()=>g(0,-14,cup("#fff"),0,1.35),
+ ()=>[[-32,-22],[0,0],[32,22]].map(([x,r])=>g(x,6-(x?0:8),p("M-12 4C-14-30-6-46 0-46S14-30 12 4Z","#ffc9d6")+p("M-6-30Q0-44 6-30","#fff"),r)).join(""),
+ ()=>puff(0,-8,14)+puff(14,-30,18)+puff(-6,-55,22),
+ ()=>[[-30,-40],[0,0],[30,40]].map(([x,r])=>g(x/2,0,p("M0 4C-18-18-14-46 0-58C14-46 18-18 0 4Z","#fff")+p("M0 0V-42"),r)).join(""),
+ (f)=>p("M-45 12C-55-55 25-80 52-42C25-55 5-35 22-18C35-6 50-20 45-32C70 0 40 20 30 14Z",f),
+ (f)=>[-55,55].map(x=>c(x,8,28,f)+c(x,8,13,"#fff4dc")).join(""),
+ (f)=>line("M0 8V-30",f,6)+g(0,-42,saucer("#cfd8dc"),0,1.1),
+ ()=>g(14,-14,axe("m"),28,1.4),
+ ()=>g(0,-24,foot("#ffd3b0"),-8,1.35)
+];
+/* brazos: origen en el hombro, apuntan a la derecha (se reflejan) */
+const ARMS=[
+ ()=>[[10,4],[27,14],[44,24],[60,38]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i<3?11:16}" fill="none" stroke="${INK}" stroke-width="12"/><circle cx="${x}" cy="${y}" r="${i<3?11:16}" fill="none" stroke="#ffd447" stroke-width="5"/>`).join(""),
+ (f)=>line("M0 0Q35 30 56 6",f,16)+g(60,-10,cup("#fff")),
+ (f)=>line("M0 0Q30 5 50 30",f,20)+[[-30,62,44],[0,66,54],[30,50,62]].map(([r,x,y])=>g(x-4,y-14,p("M-7 0Q0 34 7 0Z","#fff"),-35-r*.6)).join("")+c(52,32,15,f),
+ (f)=>p("M-4-6C40-25 25 20 60 8C80 2 85 30 65 34C85 55 45 60 45 42C10 55 40 15-4 20Z","#d9dee3")+c(66,20,6,f),
+ (f)=>p("M-6-8C35-55 75-50 90-40C75-30 88-18 68-15C78 0 58 4 48 0C50 18 20 26-6 20Z","#fff")+c(4,6,10,f),
+ (f)=>line("M0 0C35 25 30-35 60-20S85 5 70 20",f,15)+[[24,5],[47,-20],[72,2]].map(a=>c(...a,4,"#fff")).join(""),
+ (f)=>line("M0 0Q30 8 45 30",f,26)+c(52,38,23,f)+el(52,43,10,8,"#fff4dc")+[[40,26],[53,22],[66,28]].map(a=>c(...a,4,"#fff4dc")).join(""),
+ (f)=>line("M0 0L35-8L58 20","#cfd8dc",10)+c(35,-8,9,f)+p("M58 20L44 40M58 20L76 36","none",'stroke-width="7"')+c(58,20,9,"#fff6a8"),
+ (f)=>line("M0 0Q30 20 50 8",f,17)+g(58,-2,axe("m"),10,1.3),
+ (f)=>line("M0 0Q30 0 46 22",f,17)+g(62,42,foot(f),-35,1.15)
+];
+/* piernas: origen centro de la base */
+const two=(fn)=>fn(-45,-1)+fn(45,1);
+const LEGS=[
+ ()=>two(x=>c(x,34,29,"#44525c")+c(x,34,14,"#ffd447")+dot(x,34,4)),
+ (f)=>two(x=>line(`M${x} -5V30`,f,20)+g(x,46,cup("#fff").replace(/<path d="M-6-19[^>]*>/,""),0,1.1)),
+ (f)=>two((x,m)=>line(`M${x} -8L${x+m*14} 22L${x} 48`,f,18)+[-16,0,16].map(k=>p(`M${x+k-7} 50Q${x+k*1.6} 78 ${x+k+7} 50Z`,"#fff")).join("")),
+ (f)=>p("M-60-12C-50 30 0 20-15 55C-5 75 30 60 25 50C60 45 20 30 60-12Z","#d9dee3")+puff(42,56,9),
+ ()=>two(x=>line(`M${x} -5V40`,"#ff9d2e",10)+p(`M${x} 36L${x-30} 62Q${x-15} 52 ${x} 64Q${x+15} 52 ${x+30} 62Z`,"#ff9d2e")),
+ ()=>p("M-130 62C-110 20-70 55-55 25C-30-5 20-5 35 20C10 12 5 40 35 40C60 40 60 15 95 25C120 30 115 55 130 62Z","#8fd3f4")+p("M-90 52q20-12 40 0t40 0","none",'stroke="#fff"'),
+ (f)=>two(x=>el(x,32,32,32,f)+el(x,48,18,12,"#fff4dc")),
+ ()=>p("M-30-8L-90 68H90L30-8Z","#fff6a8",'opacity=".8"')+p("M-12 20L-30 60M14 20L32 60"),
+ (f)=>two((x,m)=>line(`M${x} -5V26`,f,18)+p(`M${x-10} 24H${x+10}Q${x+m*38} 48 ${x+m*34} 68Q${x} 56 ${x-m*24} 68Q${x-m*22} 40 ${x-10} 24Z`,"#cfd8dc")),
+ (f)=>two((x,m)=>line(`M${x} -8V34`,f,22)+g(x+m*14,50,foot(f),m*60,1.6))
+];
+/* rabo: origen lateral inferior derecho; detrás del cuerpo */
+const TAIL=[
+ (f)=>line("M0 0C60 20 100-5 90-40S45-60 55-30S90-15 95-25",f,11),
+ (f)=>line("M0 0Q50 20 80-30",f,7)+g(84,-6,bag("#d9a066"),-10,1.4),
+ (f)=>line("M0 0C70 30 120-10 95-70",f,20)+p("M84-66C60-90 62-110 68-122C92-112 108-94 104-68Z","#ffc9d6"),
+ ()=>puff(25,5,16)+puff(55,-5,21)+puff(85,-28,26),
+ ()=>[-75,-48,-20,8].map(r=>g(0,0,p("M0 0C25-20 75-22 100 0C75 22 25 20 0 0Z","#fff")+p("M10 0H75"),r)).join(""),
+ (f)=>p("M-5 10C40 25 70 0 65-40C62-70 95-90 115-65C95-75 85-55 100-45C112-38 125-50 120-60C140-10 90 55-5 40Z",f),
+ (f)=>c(38,10,34,f)+c(46,2,11,"#fff4dc"),
+ (f)=>line("M0 0C50 30 60-30 90-45",f,7)+g(92,-58,saucer("#cfd8dc"),12,1.25),
+ (f)=>line("M0 0Q45 20 70-20",f,16)+g(76,-42,axe("m"),40,1.6),
+ (f)=>line("M0 0Q55 25 75-25",f,16)+g(84,-46,foot(f),35,1.4)
+];
+/* d: array de 1..8 cifras; las que faltan quedan vacías */
+function draw(d){
+ const [col,bd,ey,mo,hd,ar,lg,tl]=d.map(Number); const has=i=>d.length>i;
+ const f=has(0)?COL[col]:"#cfd6da"; const B=BODY[has(1)?bd:4]; let s="";
+ if(!d.length) return `<svg viewBox="0 0 400 420" role="img" aria-label="Huevo vacío">${el(200,290,70,90,"#fff")}</svg>`;
+ const ay=232, by=B.b-12;
+ if(has(7)) s+=g(200+B.w*.62,278,TAIL[tl](f),0,.95);
+ if(has(6)) s+=g(200,by,LEGS[lg](f));
+ if(has(5)) s+=g(200+B.w-14,ay,ARMS[ar](f))+g(200-B.w+14,ay,ARMS[ar](f),0,1,-1);
+ s+=p(B.d,f,'stroke-width="5"')+B.x(f);
+ if(has(4)) s+=g(200,B.t+6,HEAD[hd](f));
+ if(has(2)) s+=g(200,178,EYES[ey]());
+ if(has(3)) s+=g(200,224,MOUTH[mo]());
+ return `<svg viewBox="0 0 400 420" role="img" aria-label="Criatura">${s}</svg>`;
+}
+const CONS=["r","t","n","m","k","l","s","f","ch","p"], VOW="aiouaiou";
+function nombre(d){ if(!d.length) return "Huevo"; const n=d.map((x,i)=>CONS[x]+VOW[i]).join(""); return n[0].toUpperCase()+n.slice(1); }
+const $=id=>document.getElementById(id);
+const rand=n=>Array.from({length:n},()=>Math.floor(Math.random()*10));
+let sel=0;
+function render(){
+ const v=$("num").value.replace(/\D/g,""); if(v!==$("num").value) $("num").value=v;
+ const groups=(v.match(/.{1,8}/g)||[""]).map(x=>[...x].map(Number));
+ sel=Math.min(sel,groups.length-1); const d=groups[sel];
+ $("team").innerHTML=groups.length>1?groups.map((x,i)=>`<button aria-pressed="${i===sel}" data-i="${i}">${draw(x)}${i+1}. ${nombre(x)}</button>`).join(""):"";
+ $("stage").innerHTML=draw(d); $("name").textContent=nombre(d);
+ $("rec").innerHTML=PARTS.map((n,i)=>i<d.length?`<li><span class="dg" style="background:${COL[d[i]]}">${d[i]}</span><b>${n}</b><span>${DESC[i][d[i]]} <span class="mut">(${OBJ[d[i]]})</span></span></li>`:`<li class="off"><span class="dg" style="background:var(--line)">·</span><b>${n}</b><span>sin poner</span></li>`).join("");
+}
+$("num").oninput=()=>{const n=$("num").value.replace(/\D/g,"").length;sel=Math.max(0,Math.ceil(n/8)-1);render()};
+$("team").onclick=e=>{const b=e.target.closest("button");if(b){sel=+b.dataset.i;render()}};
+$("rnd").onclick=()=>{$("num").value=rand(8).join("");sel=0;render()};
+$("clr").onclick=()=>{$("num").value="";sel=0;render();$("num").focus()};
+/* juego */
+let level=4,secret=[],ans=[],done=false,st={ok:0,streak:0};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem("bichos")||"{}"))}catch(e){}
+const score=()=>$("score").textContent=`Aciertos: ${st.ok} · Racha: ${st.streak}`;
+function newQ(){secret=rand(level);ans=Array(level).fill(null);done=false;$("qstage").innerHTML=draw(secret);$("qname").textContent="???";$("msg").textContent="";keys();score()}
+function keys(){
+ $("pick").innerHTML=ans.map((a,i)=>`<div><b>${PARTS[i]}</b><div class="keys">${OBJ.map((o,k)=>{let cl="";if(done){if(k===secret[i])cl="good";else if(k===a)cl="wrong"}return `<button class="${cl}" data-i="${i}" data-k="${k}" aria-pressed="${!done&&a===k}" aria-label="${PARTS[i]} ${k}, ${o}">${k}</button>`}).join("")}</div></div>`).join("");
+ $("levels").innerHTML=[2,4,6,8].map(n=>`<button data-n="${n}" aria-pressed="${n===level}">${n}</button>`).join("");
+}
+$("pick").onclick=e=>{const b=e.target.closest("button");if(b&&!done){ans[+b.dataset.i]=+b.dataset.k;keys()}};
+$("levels").onclick=e=>{const b=e.target.closest("button");if(b){level=+b.dataset.n;newQ()}};
+$("next").onclick=newQ;
+$("check").onclick=()=>{
+ if(done)return; if(ans.includes(null)){$("msg").style.color="var(--fg)";$("msg").textContent="Te faltan partes por elegir.";return}
+ done=true;const n=secret.filter((x,i)=>x===ans[i]).length,win=n===level;
+ if(win){st.ok++;st.streak++}else st.streak=0;
+ try{localStorage.setItem("bichos",JSON.stringify(st))}catch(e){}
+ $("msg").style.color=win?"var(--ok)":"var(--bad)";$("msg").textContent=win?`¡Correcto! Es el ${secret.join("")}.`:`Has acertado ${n} de ${level}. Era el ${secret.join("")}.`;
+ $("qname").textContent=nombre(secret);keys();score();
+};
+/* guía: cada parte sobre un bicho base */
+function guide(){
+ let h=`<table><tr><th>Cifra</th>${PARTS.map((n,i)=>`<th>${i+1}. ${n}</th>`).join("")}</tr>`;
+ const vb=[null,null,"130 128 140 100","130 185 140 110","100 20 200 150","220 160 180 150","50 260 300 170","220 135 180 195"];
+ for(let k=0;k<10;k++){
+  h+=`<tr><th><span class="dg" style="background:${COL[k]};margin:auto">${k}</span>${OBJ[k]}</th>`;
+  h+=PARTS.map((n,i)=>{let s;
+   if(i===0)s=`<svg viewBox="0 0 80 80">${c(40,40,28,COL[k])}</svg>`;
+   else{const inner=i===1?p(BODY[k].d,"#cfd6da")+BODY[k].x("#cfd6da"):i===2?g(200,178,EYES[k]()):i===3?g(200,224,MOUTH[k]()):i===4?g(200,120,HEAD[k]("#cfd6da")):i===5?g(250,230,ARMS[k]("#cfd6da")):i===6?g(200,320,LEGS[k]("#cfd6da")):g(250,260,TAIL[k]("#cfd6da"));
+    s=`<svg viewBox="${i===1?"70 80 260 270":vb[i]}" style="background:var(--stage);border-radius:10px">${inner}</svg>`}
+   return `<td>${s}${DESC[i][k]}</td>`}).join("")+"</tr>";
+ }
+ $("table").innerHTML=h+"</table>";
+}
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ ["crear","adivinar","guia"].forEach(id=>$(id).hidden=id!==b.dataset.tab);
+ if(b.dataset.tab==="guia"&&!$("table").innerHTML)guide();
+};
+render();newQ();
+</script>
+
+</body></html>
