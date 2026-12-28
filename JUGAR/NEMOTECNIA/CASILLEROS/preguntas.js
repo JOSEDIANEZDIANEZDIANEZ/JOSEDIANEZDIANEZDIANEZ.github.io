@@ -17,9 +17,9 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "2",
-        "respuesta": "ÑU",
-        "palabrasNecesarias": "nu",
-        "Ladoyporbuena": "-,new-nu,nono-nu,nino-nu",
+        "respuesta": "UÑA",
+        "palabrasNecesarias": "una",
+        "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
@@ -59,15 +59,15 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "8",
-        "respuesta": "AJO",
-        "palabrasNecesarias": "ajo",
+        "respuesta": "HACHA",
+        "palabrasNecesarias": "hacha",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "9",
-        "respuesta": "BIO",
-        "palabrasNecesarias": "bio",
+        "respuesta": "PIE",
+        "palabrasNecesarias": "pie",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -87,15 +87,15 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "12",
-        "respuesta": "DINO",
-        "palabrasNecesarias": "dino",
+        "respuesta": "TUNO",
+        "palabrasNecesarias": "tuno",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "13",
-        "respuesta": "TRÉBOL",
-        "palabrasNecesarias": "trebol",
+        "respuesta": "ÁTOMO",
+        "palabrasNecesarias": "atomo",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -108,8 +108,8 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "15",
-        "respuesta": "CORAZÓN",
-        "palabrasNecesarias": "corazon",
+        "respuesta": "TELE",
+        "palabrasNecesarias": "tele",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -122,8 +122,8 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "17",
-        "respuesta": "TIJERA",
-        "palabrasNecesarias": "tijera",
+        "respuesta": "TOFU",
+        "palabrasNecesarias": "tofu",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -381,8 +381,8 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "54",
-        "respuesta": "LACA",
-        "palabrasNecesarias": "laca",
+        "respuesta": "LOCO",
+        "palabrasNecesarias": "loco",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -451,8 +451,8 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "64",
-        "respuesta": "SACA",
-        "palabrasNecesarias": "saca",
+        "respuesta": "SACO",
+        "palabrasNecesarias": "saco",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -514,8 +514,8 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "73",
-        "respuesta": "FAMA",
-        "palabrasNecesarias": "fama",
+        "respuesta": "FUMA",
+        "palabrasNecesarias": "fuma",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -563,106 +563,106 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "80",
-        "respuesta": "PATO",
-        "palabrasNecesarias": "pato",
+        "respuesta": "GRÚA",
+        "palabrasNecesarias": "grua",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "81",
-        "respuesta": "PELO",
-        "palabrasNecesarias": "pelo",
+        "respuesta": "GATO",
+        "palabrasNecesarias": "gato",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "82",
-        "respuesta": "PINO",
-        "palabrasNecesarias": "pino",
+        "respuesta": "CHINO",
+        "palabrasNecesarias": "chino",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "83",
-        "respuesta": "PUMA",
-        "palabrasNecesarias": "puma",
+        "respuesta": "GOMA",
+        "palabrasNecesarias": "goma",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "84",
-        "respuesta": "POCO",
-        "palabrasNecesarias": "poco",
+        "respuesta": "JUICIO",
+        "palabrasNecesarias": "juicio",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "85",
-        "respuesta": "PILA",
-        "palabrasNecesarias": "pila",
+        "respuesta": "GOL",
+        "palabrasNecesarias": "gol",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "86",
-        "respuesta": "PEPA",
-        "palabrasNecesarias": "pepa",
+        "respuesta": "CHOZA",
+        "palabrasNecesarias": "choza",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "87",
-        "respuesta": "PAPA",
-        "palabrasNecesarias": "papa",
+        "respuesta": "GAFA",
+        "palabrasNecesarias": "gafa",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "88",
-        "respuesta": "POLO",
-        "palabrasNecesarias": "polo",
+        "respuesta": "CHICHO",
+        "palabrasNecesarias": "chicho",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "89",
-        "respuesta": "BORA",
-        "palabrasNecesarias": "bora",
+        "respuesta": "CHUPA",
+        "palabrasNecesarias": "chupa",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "90",
-        "respuesta": "BOCA",
-        "palabrasNecesarias": "boca",
+        "respuesta": "VARA",
+        "palabrasNecesarias": "vara",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "91",
-        "respuesta": "BOTE",
-        "palabrasNecesarias": "bote",
+        "respuesta": "BATA",
+        "palabrasNecesarias": "bata",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "92",
-        "respuesta": "BONO",
-        "palabrasNecesarias": "bono",
+        "respuesta": "PIN",
+        "palabrasNecesarias": "pin",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "93",
-        "respuesta": "BORI",
-        "palabrasNecesarias": "bori",
+        "respuesta": "POMO",
+        "palabrasNecesarias": "pomo",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "94",
-        "respuesta": "BOOM",
-        "palabrasNecesarias": "boom",
+        "respuesta": "VACA",
+        "palabrasNecesarias": "vaca",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -675,36 +675,36 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "96",
-        "respuesta": "POSA",
-        "palabrasNecesarias": "posa",
+        "respuesta": "BESO",
+        "palabrasNecesarias": "beso",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "97",
-        "respuesta": "PUPA",
-        "palabrasNecesarias": "pupa",
+        "respuesta": "PUF",
+        "palabrasNecesarias": "puf",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "98",
-        "respuesta": "PISO",
-        "palabrasNecesarias": "piso",
+        "respuesta": "VIGA",
+        "palabrasNecesarias": "viga",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "99",
-        "respuesta": "PIPO",
-        "palabrasNecesarias": "pipo",
+        "respuesta": "PIPA",
+        "palabrasNecesarias": "pipa",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
     {
         "pregunta": "00",
-        "respuesta": "GAFAS",
-        "palabrasNecesarias": "gafas",
+        "respuesta": "HIERRO",
+        "palabrasNecesarias": "hierro",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
@@ -759,8 +759,8 @@ var absolutamentetodaslaspreguntas = [
     },
     {
         "pregunta": "08",
-        "respuesta": "PEONZA",
-        "palabrasNecesarias": "peonza",
+        "respuesta": "REJA",
+        "palabrasNecesarias": "reja",
         "Ladoyporbuena": "-",
         "reglanemotecnica": ""
     },
